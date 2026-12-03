@@ -3,7 +3,7 @@ import { translator } from "@/lib/messages";
 import { localizedChapters } from "@/lib/chapters";
 import Link from "next/link";
 import { Comparison } from "@/components/Comparison";
-import { SampleCover } from "@/components/ReaderSimulation";
+import { ReaderBrowserBars, SampleCover } from "@/components/ReaderSimulation";
 import { Brand, Download, Footer, Header } from "@/components/SiteChrome";
 
 const features = [
@@ -27,9 +27,21 @@ function ProductPreview({ locale }: { locale: Locale }) {
   const t = translator(locale);
   return <figure className="product-preview">
     <div className="preview-stage" aria-hidden="true">
-      <div className="preview-screen"><SampleCover locale={locale} /></div>
+      <div className="preview-screen">
+        <div className="preview-bars"><div><ReaderBrowserBars locale={locale} /></div></div>
+        <SampleCover locale={locale} />
+      </div>
     </div>
-    <figcaption>iPhone Duo · {t("Inner display")} · {t("ILLUSTRATED PREVIEW")}</figcaption>
+    <figcaption>
+      <span className="preview-caption">{t("Reading Workspace")} <small>{t("ILLUSTRATED PREVIEW")}</small></span>
+      <fieldset className="viewer-switch">
+        <legend className="sr-only">{t("Opening method")}</legend>
+        {(["Safari", "WebAppify"] as const).map(mode => <label key={mode}>
+          <input type="radio" name="hero-viewer" value={mode} defaultChecked={mode === "WebAppify"} />
+          <span>{mode}</span>
+        </label>)}
+      </fieldset>
+    </figcaption>
   </figure>;
 }
 
@@ -38,9 +50,9 @@ export default function Home({ locale }: { locale: Locale }) {
   const t = translator(locale);
   return <><Header locale={locale} path="/" /><main id="main">
     <section className="shell hero">
-      <div><p className="eyebrow">iPhone Duo</p>
+      <div><p className="eyebrow">WebAppify</p>
         <h1>{t("Browse the web full screen. Make every pixel count.")}</h1>
-        <p className="hero-subtitle">{t("Unfold iPhone Duo and give the web page the space usually taken up by the address bar and tabs.")}</p>
+        <p className="hero-subtitle">{t("Open your saved sites in WebAppify and give the page the space usually taken up by the address bar and tabs.")}</p>
         <p className="lede">{t("Save a mobile or desktop browsing mode for each website.")}</p>
         <div className="actions"><Download locale={locale} hero /><Link className="button secondary" href="#experience">{t("Compare on iPhone Duo")} <span aria-hidden="true">↓</span></Link></div>
       </div>
@@ -48,7 +60,7 @@ export default function Home({ locale }: { locale: Locale }) {
     </section>
     <section id="experience" className="section lab"><div className="shell">
       <p className="eyebrow section-index">{t("01 / IPHONE DUO")}</p>
-      <h2>{t("What fits when you unfold iPhone Duo?")}</h2>
+      <h2>{t("How much room does each viewer leave for the page?")}</h2>
       <p className="lede">{t("Compare four ways to open a book, or switch to the whiteboard to see which editing tools fit alongside the canvas.")}</p>
       <Comparison locale={locale} chapters={localizedChapters[locale]} />
       <div className="duo-details">

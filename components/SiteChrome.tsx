@@ -2,18 +2,12 @@ import { localizedPath, type Locale } from "@/lib/locales";
 import { translator } from "@/lib/messages";
 import { LanguageMenu } from "./LanguageMenu";
 import Link from "next/link";
+import Image from "next/image";
+import appIcon from "@/app/icon.png";
 import { appStoreUrl } from "@/lib/site";
 
-export function Mark() {
-  return <svg className="mark" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-    <rect width="36" height="36" rx="10" fill="currentColor"/>
-    <path d="M10 13h11v12H10zM15 10h11v12" stroke="var(--mark-ink)" strokeWidth="1.8" strokeLinejoin="round"/>
-    <path d="M11 17h9" stroke="var(--mark-ink)" strokeWidth="1.5"/>
-  </svg>;
-}
-
 export function Brand({ locale }: { locale: Locale }) {
-  return <Link className="brand" href={localizedPath(locale, "/")}><Mark />WebAppify</Link>;
+  return <Link className="brand" href={localizedPath(locale, "/")}><Image className="mark" src={appIcon} width={32} height={32} alt="" unoptimized />WebAppify</Link>;
 }
 
 export function Header({ locale, path }: { locale: Locale; path: string }) {

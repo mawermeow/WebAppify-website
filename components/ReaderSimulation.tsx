@@ -19,18 +19,26 @@ export const readingExperiences = {
 
 export type ReadingMethod = keyof typeof readingExperiences;
 
+export function ReaderBrowserBars({ locale }: { locale: Locale }) {
+  const t = translator(locale);
+  return <div className="creative-browser" aria-hidden="true">
+  <div className="creative-address"><span>‹</span><span>/demo/reader/</span><span>↻</span></div>
+  <div className="creative-tab-strip"><span>{t("Field Notes")}</span><span>{t("Fieldwork Board")}</span><span>＋</span></div>
+</div>;
+}
+
 export function SampleCover({ locale }: { locale: Locale }) {
   const t = translator(locale);
   return <div className="sample-cover">
     <p className="cover-kicker">{t("Field Notes")} / 01</p>
-    <svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       <rect width="320" height="170" fill="#d9e6da"/>
       <circle cx="184" cy="42" r="16" fill="#e7b270"/>
       <path d="M0 99 53 59 118 99 169 65 248 99 320 70V170H0Z" fill="#7d9d87"/>
       <path d="M0 113 66 87 117 111 193 84 320 117V170H0Z" fill="#385f4c"/>
       <path d="M0 121H320V170H0Z" fill="#719789"/>
       <path d="M91 133h63m32 8h75m-225 11h41m74 8h63" fill="none" stroke="#d3e5d9" strokeWidth="1.5" strokeLinecap="round"/>
-      <path d="M142 108h28l-6 6h-17zm15-20v18h-15z" fill="#f8f2d7"/>
+      <path className="cover-boat" d="M142 108h28l-6 6h-17zm15-20v18h-15z" fill="#f8f2d7"/>
     </svg>
     <h3>{t("THE SLOW HOURS")}</h3>
     <p className="cover-edition">{t("ORIGINAL ESSAYS")}</p>
@@ -50,10 +58,7 @@ export function ReaderSimulation({ locale, method, chapters }: { locale: Locale;
         <button type="button" className="text-link" onClick={() => setReading(!reading)}>{t(reading ? "Show cover" : "Read sample")}</button>
       </div>
       <div className="reader-preview" data-layout={layout}>
-        {layout === "browser" && <div className="creative-browser" aria-hidden="true">
-          <div className="creative-address"><span>‹</span><span>/demo/reader/</span><span>↻</span></div>
-          <div className="creative-tab-strip"><span>{t("Field Notes")}</span><span>{t("Fieldwork Board")}</span><span>＋</span></div>
-        </div>}
+        {layout === "browser" && <ReaderBrowserBars locale={locale} />}
         <div className="reader-preview-page" data-reading={reading}>
           {reading ? <Reader locale={locale} chapters={chapters} /> : <SampleCover locale={locale} />}
         </div>

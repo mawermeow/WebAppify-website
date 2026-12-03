@@ -122,7 +122,9 @@
   width: min(100%, var(--frame-width));
   margin-inline: auto;
 }
-.creative-viewport[data-view="duo"] { --frame-width: 650px; --frame-height: 450px; }
+.creative-viewport[data-view="duo"] { --frame-width: 650px; --frame-height: auto; }
+
+.creative-viewport[data-view="duo"] .creative-frame { aspect-ratio: var(--duo-aspect-ratio); }
 
 .creative-frame {
   display: flex;
@@ -194,7 +196,7 @@
   display: flex;
   flex-direction: column;
   width: min(100%, 580px);
-  height: clamp(290px, 78cqw, 460px);
+  aspect-ratio: var(--duo-aspect-ratio);
   margin-inline: auto;
   overflow: clip;
   border: 1px solid var(--line);
@@ -235,6 +237,22 @@
 .cover-kicker, .cover-edition, .cover-progress { color: #475e51; font: 650 .66rem/1.45 var(--mono); }
 .cover-progress { margin-top: 12px; }
 
+@media (max-width: 580px) {
+  .preview-screen .sample-cover,
+  .reader-preview:not([data-layout="official"]) .sample-cover {
+    grid-template: "art kicker" 1fr "art title" auto "art edition" auto "art progress" 1fr / minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 2px 6px;
+    padding: 6px;
+  }
+  :is(.preview-screen, .reader-preview:not([data-layout="official"])) .sample-cover {
+    svg { grid-area: art; }
+    .cover-kicker { grid-area: kicker; align-self: end; }
+    h3 { grid-area: title; margin: 0; font-size: 1rem; }
+    .cover-edition { grid-area: edition; }
+    .cover-progress { grid-area: progress; align-self: start; margin: 0; }
+  }
+}
+
 .method-fieldset { min-width: 0; margin-top: 12px; }
 .method-fieldset legend { margin-bottom: 6px; color: var(--muted); font-size: .8rem; font-weight: 650; }
 .reader-methods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
@@ -255,7 +273,7 @@
 .reader-diagram {
   position: relative;
   display: grid;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: var(--duo-aspect-ratio);
   width: min(100%, 112px);
   margin: 0 auto 5px;
   overflow: hidden;
